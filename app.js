@@ -247,11 +247,15 @@ if($('#quiz')){
   $(missed.length?'#retry':'#again').focus({preventScroll:true})
   result.scrollIntoView({block:'nearest'})
  }
- function restart(set){
+ function restart(set,focus=true){
   list=[...set]
   for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
-  score.textContent='0 correct';position=0;missed=[];show()
+  if(list.length>1&&list[0]===lastFirst)list.push(list.shift())
+  lastFirst=list[0]
+  score.textContent='0 correct';position=0;missed=[];show(focus)
  }
+ let lastFirst
+ restart(scenes,false)
  $('#again').onclick=()=>restart(scenes)
  $('#retry').onclick=()=>restart(missed)
  document.addEventListener('keydown',e=>{
