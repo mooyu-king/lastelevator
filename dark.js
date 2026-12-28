@@ -1,5 +1,5 @@
-import {standard,target,crossingEnd,isOver,outcome,hiddenAt,revealed,beatMs,actor, band, closed, decode, drill, encode, isFake, newRide, ready, result, review, setup, signature, single, variant} from './dark-rules.js?v=2591e7daf77e'
-import {scene} from './dark-scene.js?v=2591e7daf77e'
+import {standard,target,crossingEnd,isOver,outcome,hiddenAt,revealed,beatMs,actor, band, closed, decode, drill, encode, isFake, newRide, ready, result, review, setup, signature, single, variant} from './dark-rules.js?v=2d6bac6bc025'
+import {scene} from './dark-scene.js?v=2d6bac6bc025'
 
 const $=id=>document.getElementById('dg-'+id)
 const frame=document.getElementById('dark-game'),draw=scene($('view'))

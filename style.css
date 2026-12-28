@@ -61,16 +61,23 @@ nav a[aria-current]:after{content:"";height:2px;position:absolute;bottom:-1px;ba
 .hero h1{font-size:clamp(80px,7.45vw,120px);line-height:1.03;letter-spacing:.01em;margin:20px 0 21px;color:#f3f0ea;mask-image:url(/lastelevator-ink.png)}
 .hero h1 span{display:block;color:#f33336}
 .pitch p{font-size:clamp(16px,1.29vw,19px);line-height:1.52;max-width:455px;color:#e0dddb;margin-bottom:25px}
-#start .btn{min-height:52px;min-width:168px;font-size:16px}
-#start .btn .ico:last-child:not(:first-child){width:16px}
+#start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 52px;max-width:456px}
+#start .btn{min-height:52px;min-width:0;padding:0 10px;font-size:16px;white-space:nowrap}
+#start .dark-entry{background:#20171aec;border-color:#e370737d}
+#start .dark-entry .ico{color:#ff6063}
+#start .dark-entry:hover{background:#391c20;border-color:#fe676b}
+.browse-games{min-height:52px;background:#151618d9;border-color:#ffffff45}
 #selected{display:block;margin-top:14px;letter-spacing:.015em;font-size:13px;line-height:1.5;font-family:inherit;font-weight:500;text-transform:none}
 .selector{position:relative;margin-top:-9px}
 .sechead{gap:15px;margin-bottom:18px}
 .sechead h2{font-size:clamp(23px,2vw,31px);letter-spacing:.025em;margin:0}
 .sechead:after{content:"";flex:1;height:1px;background:var(--line)}
 .sechead .micro{order:1}
-.choices,.resources,.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.choices a{position:relative;isolation:isolate;display:flex;align-items:end;min-height:182px;aspect-ratio:2.02;width:100%;text-align:left;overflow:hidden;border-radius:12px;background:#111;box-shadow:inset 0 0 0 1px #ffffff36}
+.resources,.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.new-tag{display:inline-block;padding:2px 6px;margin-right:3px;border-radius:4px;background:#bf2026;color:white;font-size:10px;letter-spacing:.07em;text-shadow:none}
+#two-steps img{object-position:65% 28%}
+.choices a{position:relative;isolation:isolate;display:flex;align-items:end;min-height:180px;aspect-ratio:1.58;width:100%;text-align:left;overflow:hidden;border-radius:12px;background:#111;box-shadow:inset 0 0 0 1px #ffffff36}
 .choices a:after{content:"";background:linear-gradient(0deg,#040506f7,transparent 88%),linear-gradient(90deg,#060708a6,transparent 84%);z-index:-1}
 .choices img{object-position:50% 35%;z-index:-2;transition:transform .36s}
 .choices a:hover img{transform:scale(1.045)}
@@ -80,7 +87,7 @@ nav a[aria-current]:after{content:"";height:2px;position:absolute;bottom:-1px;ba
 .tick{position:absolute;right:14px;top:14px;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:#101215c9;border:1px solid #fffa}
 .tick .ico{width:16px;stroke-width:2}
 .choices a:hover .tick{border-color:var(--red);background:#de262b}
-.cardcopy{display:grid;gap:5px;padding:22px;text-shadow:0 2px 6px #000}
+.cardcopy{display:grid;gap:5px;padding:18px;text-shadow:0 2px 6px #000}
 .cardcopy strong{font-size:clamp(24px,2.15vw,33px);line-height:1.15;letter-spacing:.02em}
 .cardcopy small{color:#fff;font-size:11px}
 .meta{color:#d1d2d6;gap:8px;font-size:13px;margin-top:3px}
@@ -174,7 +181,6 @@ body:has(dialog[open]){overflow:hidden}
 #installBox button.btn{width:100%;margin-top:10px}
 .hero p,.top p,.resources p,.panel p{hyphens:manual}
 .top p{max-width:780px}
-#start .btn{flex:0 1 190px}
 .btn.safe:hover{background:#226d62}
 #moreGames{position:relative;border:0;color:#faf9f8}
 #moreGames summary{min-height:44px;display:flex;gap:7px;font-size:14px;padding:0}
@@ -206,7 +212,7 @@ body:has(dialog[open]){overflow:hidden}
 .field-notes{padding-top:23px;border-top:1px solid var(--line)}
 .field-notes p{font-size:15px}
 .practice-switch{margin:12px auto 48px}
-.practice-switch .switch-cards{grid-template-columns:repeat(3,1fr)}
+.practice-switch .switch-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 #player{border-radius:12px;overflow:hidden;background:#121416;box-shadow:0 0 0 1px var(--line)}
 #player .bar{padding-inline:14px;min-height:46px;line-height:1.35;gap:5px}
 #playerBar .micro,.status-line a{display:flex;align-items:center;gap:8px}
@@ -254,12 +260,17 @@ body:has(#player.wide){overflow:hidden}
 .pitch{width:min(52%,430px)}
 .cardcopy{padding:16px}
 .choices,.resources{gap:12px}
+.choices,.practice-switch .switch-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices a{aspect-ratio:2.1}
+#start{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr)) 48px}
+#start .btn,.browse-games{min-height:48px}
+#start .btn{font-size:15px;gap:7px}
 .resources{grid-template-columns:repeat(2,1fr)}
 #quiz{grid-template-columns:1fr 1fr}
 }
 @media(max-width:980px){
 .play-layout{grid-template-columns:minmax(0,1fr);width:100%}
-.switch-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.switch-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ride{padding:12px 10px}
 .ride strong{font-size:15px}
 .ride .ride-icon{display:none}
@@ -272,7 +283,7 @@ body:has(#player.wide){overflow:hidden}
 .pitch{width:54%}
 .pitch h1{font-size:72px}
 .choices a{min-height:168px;aspect-ratio:auto}
-#start .btn{min-width:0;padding:0 12px;flex:1}
+#start .btn{padding:0 5px;font-size:14px;gap:5px}
 .pair{grid-template-columns:1.2fr 1fr}
 .keys{grid-template-columns:1fr}
 .gallery{gap:16px}
@@ -294,13 +305,14 @@ body:has(#player.wide){overflow:hidden}
 .eyebrow:before{width:20px}
 .hero h1{font-size:clamp(54px,12vw,82px);margin:20px 0 25px;line-height:1.09}
 .pitch p{max-width:420px;font-size:16px;margin-bottom:19px;text-shadow:0 1px 5px #000}
-#start{gap:10px}
-#start .btn{min-height:48px;font-size:14px;padding:0 10px;gap:7px;flex:1;max-width:198px}
+#start{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr)) 46px}
+#start .btn{font-size:14px;gap:6px}
 #selected{font-size:12px;margin-top:11px}
 .sechead{margin-bottom:13px}
 .choices{grid-template-columns:1fr;gap:10px}
 .choices a{min-height:100px}
 .choices img{object-position:50% 32%;width:62%;left:auto}
+#two-steps img{width:72%;object-position:60% 24%}
 .choices a:after{background:linear-gradient(90deg,#0e1013 38%,#0e101386 65%,#0e101318)}
 .cardcopy{gap:3px;padding:13px 17px}
 .cardcopy strong{font-size:22px}
@@ -351,6 +363,11 @@ body:has(#player.wide){overflow:hidden}
 @media(max-width:520px){.columns{grid-template-columns:1fr;gap:16px}.columns a{font-size:16px}.hero h1{font-size:14vw}.poster{object-position:76% 50%}}
 @media(max-width:380px){:root{--gap:14px}.brand{font-size:16px}.brand img{width:26px}.tools .btn{padding:0 7px}#install{font-size:12px;padding:0 6px}#start .btn{font-size:13px;gap:5px;padding:0 6px}.resources{grid-template-columns:1fr}.buttons .btn{font-size:13px}.buttons .ico{width:16px}.hero h1{font-size:15vw}.poster{object-position:75% 50%}}
 @media(max-height:540px) and (orientation:landscape){.play-layout{padding-top:10px}.game-heading h1{font-size:25px}.game-heading p{margin-block:4px 7px;font-size:14px}.pitch{padding:25px 0}.pitch h1{font-size:56px;margin-block:12px}.pitch p{font-size:15px;margin-bottom:14px}#quiz{grid-template-columns:1fr 1fr}.scene img{max-height:80vh}.panel{padding:14px}}
+@media(max-width:380px){
+ #start{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px}
+ #start .btn{padding:0 2px;gap:4px}
+ #selected{font-size:11px}
+}
 @media(max-width:355px){
  .nav .brand{font-size:14px;gap:4px}
  .nav .brand img{width:23px}
