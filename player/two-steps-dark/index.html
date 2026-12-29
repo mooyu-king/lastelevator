@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Two Steps Dark | Rescue lift</title>
+<link rel="stylesheet" href="/style.css?v=2d6bac6bc025"><link rel="stylesheet" href="/dark.css?v=2d6bac6bc025">
+<style>body{margin:0;overflow:hidden}#dark-game{border:0;border-radius:0;position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}#dark-game #dg-board{min-height:0;aspect-ratio:auto;height:100%}#dark-game .dg-bottom{justify-content:center}#dg-expand{display:none}@media(max-height:540px){#dark-game .dg-bottom{display:none}}#load{position:fixed;inset:0;background:#101317;color:white;z-index:1100;display:grid;place-content:center}#load[hidden]{display:none}#load button{min-height:44px}</style></head><body>
+<div id="dark-game" data-tool="" tabindex="-1" aria-label="Two Steps Dark game">
+ <div class="bar dg-top"><span class="dg-kicker"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M6 9l6-6 6 6M6 15l6 6 6-6"></path></svg> <span id="dg-mode">Rescue lift</span></span>
+ <button type="button" class="ib" id="dg-mute" aria-label="Turn sound on" title="Turn sound on"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"></path></svg></button><button type="button" class="ib" id="dg-settings" aria-label="Game settings" title="Game settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 15l5-6M12 15h.01"></path></svg></button><button type="button" class="ib" id="dg-help" aria-label="How to play" title="How to play"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14q5-1 10 1 5-2 10-1V5Q16 4 12 6v14"></path></svg></button><button type="button" class="ib" id="dg-expand" aria-label="Expand game" title="Expand game" hidden=""><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"></path></svg></button><button type="button" class="ib" id="dg-quit" aria-label="Exit to title" title="Exit to title"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+ <div id="dg-board">
+   <div id="dg-title"><img src="/lastelevator-dark-double.webp" alt="A woman inside the elevator turns as her double appears in a flooded passage" width="1176" height="662" fetchpriority="high">
+    <div class="dg-title-copy"><span class="dg-signal">LIFT 07 · SOLO</span><strong>TWO STEPS<br><em>DARK</em></strong><span class="dg-question">17F to 1F · Save all 8</span>
+    <button id="dg-play" class="btn primary" disabled=""><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"></path></svg><span>Play now</span></button>
+    <button class="dg-practice" id="dg-practice" disabled=""><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M3 12h18M9 8h6m-6 8h6"></path></svg> Practice</button></div>
+   </div>
+   <div id="dg-run" hidden="">
+    <div id="dg-scene">
+     <canvas id="dg-view" aria-label="Passengers approaching the lift"></canvas>
+     <div id="dg-doors" hidden=""><i></i><i></i><div><strong><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg> <span id="dg-floor">17F</span></strong><span id="dg-notice"></span></div></div>
+     <div class="dg-hud"><span id="dg-count"></span><span id="dg-rule"></span><button type="button" class="ib" id="dg-pause" aria-label="Pause game" title="Pause game"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"></path></svg></button></div>
+     <div id="dg-stubs" hidden=""></div><div id="dg-readings"></div>
+    </div>
+    <div id="dg-console">
+     <div id="dg-cue"><strong id="dg-now"></strong><span id="dg-next"></span><div class="dg-track"><div></div></div></div>
+     <button id="dg-shut" class="btn primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18M21 3v18M5 8l5 4-5 4zm14 0-5 4 5 4Z"></path></svg> <span>Close</span></button>
+     <button id="dg-wait" class="btn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l10 7-10 7ZM19 5v14"></path></svg> Wait</button>
+    </div>
+   </div>
+   <button id="dg-impact" aria-label="A double got inside. Skip to the result" hidden=""><span aria-hidden="true"></span></button>
+   <div id="dg-panel" aria-labelledby="dg-panel-title" hidden=""></div>
+ </div>
+ <div class="bar dg-bottom"><span id="dg-status" role="status">Single player · Sound off</span></div>
+ <noscript>Enable JavaScript to run this game. You can still read the illustrated guide below.</noscript>
+</div>
+<script id="config" type="application/json">{"domain":"lastelevator.app","paths":{"echo":"M3 12h18M6 9l6-6 6 6M6 15l6 6 6-6","pause":"M8 5v14M16 5v14","next":"M4 5l10 7-10 7ZM19 5v14","share":"M8 11l8-5m-8 7 8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0","ticket":"M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM15 6v2m0 3v2m0 3v2","pace":"M3 18a10 10 0 1 1 18 0M12 15l5-6M12 15h.01","shrink":"M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6","play":"M7 4 20 12 7 20Z","book":"M12 6C9 4 6 4 2 5v14q5-1 10 1 5-2 10-1V5Q16 4 12 6v14","users":"M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a3.5 3.5 0 0 1 0 7M18 14q4 1 4 6","moon":"M21 14A9.5 9.5 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z","scan":"M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M3 12h18M9 8h6m-6 8h6","external":"M6 18 18 6M7 6h11v11","arrow":"M3 12h17m-7-7 7 7-7 7","back":"M21 12H4m7-7-7 7 7 7","check":"m4 12 5 5L20 6","close":"M6 6l12 12M6 18 18 6","grid":"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z","menu":"M3 6h18M3 12h18M3 18h18","download":"M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5","clock":"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2","more":"m6 9 6 6 6-6","plus":"M12 4v16M4 12h16","screen":"M3 4h18v13H3zM12 17v3m-4 0h8","phone":"M7 2h10v20H7zM11 19h2","sound":"M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14","mute":"M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6","copy":"M9 9h12v12H9zM15 6V3H3v12h3","full":"M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6","retry":"M3 4v6h6M4 9a8.5 8.5 0 1 1 0 7","eye":"M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0","door":"M3 3v18M21 3v18M5 8l5 4-5 4zm14 0-5 4 5 4Z","mail":"M2 5h20v14H2zM3 6l9 7 9-7","save":"M5 3h14v18l-7-5-7 5Z","edit":"m4 16 13-13 4 4-13 13-5 1zm10-10 4 4"}}</script>
+<div id="load" role="status">Opening the lift…</div><script type="module">
+const approved=new Set(["https://bloodmoney2.app","https://cobb-can-move.net","https://survive-min.com","https://suzysays.space","https://the-false-sun.org","https://frankiesfunhouse.org","https://odioelchocolate.games","https://bestfriendsfordinner.online","https://homeiswhereheis.net"])
+const overlay=document.getElementById('load')
+let peer=null,loading=false,loaded=false
+function reply(type){
+ if(peer)parent.postMessage({type},peer)
+}
+async function boot(){
+ if(loading)return
+ loading=true
+ try{
+  await import("/dark.js?v=2d6bac6bc025")
+  for(const id of ['dg-play','dg-practice'])document.getElementById(id).disabled=false
+  overlay.hidden=true
+  loaded=true
+  reply('two-steps:ready')
+ }catch{
+  overlay.textContent='The lift could not start. '
+  const retry=document.createElement('button')
+  retry.textContent='Retry'
+  retry.onclick=()=>location.reload()
+  overlay.append(retry)
+  reply('two-steps:error')
+ }
+}
+if(parent===window)boot()
+else addEventListener('message',event=>{
+ if(event.source!==parent||event.data?.type!=='two-steps:start')return
+ if(!approved.has(event.origin)&&event.origin!==location.origin)return
+ peer=event.origin
+ if(loaded)reply('two-steps:ready')
+ else boot()
+})
+
+</script></body></html>

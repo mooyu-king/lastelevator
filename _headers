@@ -3,3 +3,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+/player/two-steps-dark/*
+  Content-Security-Policy: frame-ancestors 'self' https://bloodmoney2.app https://cobb-can-move.net https://survive-min.com https://suzysays.space https://the-false-sun.org https://frankiesfunhouse.org https://odioelchocolate.games https://bestfriendsfordinner.online https://homeiswhereheis.net
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
