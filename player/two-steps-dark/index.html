@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Two Steps Dark | Rescue lift</title>
-<link rel="stylesheet" href="/style.css?v=2d6bac6bc025"><link rel="stylesheet" href="/dark.css?v=2d6bac6bc025">
+<link rel="stylesheet" href="/style.css?v=3b1bddd95c10"><link rel="stylesheet" href="/dark.css?v=3b1bddd95c10">
 <style>body{margin:0;overflow:hidden}#dark-game{border:0;border-radius:0;position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}#dark-game #dg-board{min-height:0;aspect-ratio:auto;height:100%}#dark-game .dg-bottom{justify-content:center}#dg-expand{display:none}@media(max-height:540px){#dark-game .dg-bottom{display:none}}#load{position:fixed;inset:0;background:#101317;color:white;z-index:1100;display:grid;place-content:center}#load[hidden]{display:none}#load button{min-height:44px}</style></head><body>
 <div id="dark-game" data-tool="" tabindex="-1" aria-label="Two Steps Dark game">
  <div class="bar dg-top"><span class="dg-kicker"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M6 9l6-6 6 6M6 15l6 6 6-6"></path></svg> <span id="dg-mode">Rescue lift</span></span>
@@ -42,7 +42,7 @@ async function boot(){
  if(loading)return
  loading=true
  try{
-  await import("/dark.js?v=2d6bac6bc025")
+  await import("/dark.js?v=3b1bddd95c10")
   for(const id of ['dg-play','dg-practice'])document.getElementById(id).disabled=false
   overlay.hidden=true
   loaded=true
