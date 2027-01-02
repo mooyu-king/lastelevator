@@ -215,6 +215,12 @@ html:has(#dark-game.expanded){overflow:hidden;overscroll-behavior:none}
 #dg-notice.amber{color:#ffcf76;border:1px solid #d79c49}
 #dg-count b{color:#ff7773;font-size:1.14em;margin-right:6px}
 #dg-rule.lit{color:#ffdfab}
+#dg-panel .dg-actions:not(.dg-log){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
+#dg-panel .dg-actions:not(.dg-log)>.btn{padding-inline:6px;min-width:0;gap:6px}
+#dg-panel .dg-actions:not(.dg-log)>:only-child{grid-column:1/-1}
+#dg-panel .dg-log .btn{min-width:0;flex:1 0 20%;padding-inline:3px}
+#dark-game.manual #dg-console .btn{flex:1 0 24%;min-width:0;padding-inline:5px}
+@media(max-width:480px){#dg-panel .dg-actions:not(.dg-log)>.btn{font-size:13px;min-height:47px}}
 #dg-wait:disabled{opacity:.6;cursor:default}
 #dg-console .btn{white-space:nowrap}
 #dg-console #dg-shut[aria-disabled=true]{font-size:clamp(14px,2cqw,18px)}

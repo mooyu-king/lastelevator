@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lastelevator.app/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://lastelevator.app/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://lastelevator.app/field-guide/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lastelevator.app/15-survivors-guide/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lastelevator.app/saigon-nights/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lastelevator.app/human-or-monster/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://lastelevator.app/about/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://lastelevator.app/privacy-policy/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://lastelevator.app/about/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://lastelevator.app/privacy-policy/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://lastelevator.app/contact/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://lastelevator.app/terms/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://lastelevator.app/play/original-50f/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lastelevator.app/play/tower-rescue/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lastelevator.app/play/saigon-nights/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://lastelevator.app/play/two-steps-dark/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lastelevator.app/play/two-steps-dark/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lastelevator.app/play/anomaly-elevator/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lastelevator.app/anomaly-elevator/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

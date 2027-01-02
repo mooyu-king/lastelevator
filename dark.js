@@ -1,5 +1,5 @@
-import {standard,target,crossingEnd,isOver,outcome,hiddenAt,revealed,beatMs,actor, band, closed, decode, drill, encode, isFake, newRide, ready, result, review, setup, signature, single, variant} from './dark-rules.js?v=3b1bddd95c10'
-import {scene} from './dark-scene.js?v=3b1bddd95c10'
+import {standard,target,crossingEnd,isOver,outcome,hiddenAt,revealed,beatMs,actor, band, closed, decode, drill, encode, isFake, newRide, ready, result, review, setup, signature, single, variant} from './dark-rules.js?v=f48dec504d94'
+import {scene} from './dark-scene.js?v=f48dec504d94'
 
 const $=id=>document.getElementById('dg-'+id)
 const frame=document.getElementById('dark-game'),draw=scene($('view'))
@@ -18,6 +18,7 @@ const storage={
    try{localStorage.setItem('tsd1-'+name,JSON.stringify(value))}catch{}
  }
 }
+let guidedRide=false,firstMiss=-1
 let recent=storage.get('patterns',[])
 if(!Array.isArray(recent))recent=[]
 recent=recent.filter(x=>x&&typeof x.gate==='string').slice(-20)
@@ -117,14 +118,15 @@ function startView(){
  if(matchMedia('(max-width:760px),(max-height:550px)').matches)expand(true)
  if(!frame.classList.contains('expanded'))frame.scrollIntoView({block:'center',behavior:'instant'})
 }
-function startRide(){
+function startRide(untimed=false){
+ guidedRide=untimed===true
  startView()
  const seed=crypto.getRandomValues(new Uint32Array(1))[0]
  try{ride=newRide(seed,recent)}catch{
    card('error','Lift unavailable','Dispatch','<p>We could not prepare this ride. Try another route.</p>',button('ride','Try again','retry',true))
    return
  }
- record=[];aboard=[];friend=null;fromPractice=false
+ record=[];aboard=[];friend=null;fromPractice=false;firstMiss=-1
  nextStop()
 }
 function nextStop(){
@@ -133,7 +135,7 @@ function nextStop(){
  begin(actual,'ride')
 }
 function begin(stop,where){
- s=stop;origin=where;manual=where==='drill'||where==='retry'||where==='variation'
+ s=stop;origin=where;manual=(where==='ride'&&guidedRide)||where==='drill'||where==='retry'||where==='variation'
  step=manual&&!standard(s)?-1:-s.lead
  moves=[];progress=0
  travel=origin==='ride'?moving(true):null
@@ -149,7 +151,7 @@ function live(){
  frozen=false;playing=true;lastCard='live'
  title.hidden=panel.hidden=true;surface.hidden=false
  frame.classList.toggle('manual',manual)
- wait.hidden=!manual;frame.focus({preventScroll:true})
+ wait.hidden=!manual||!!travel;frame.focus({preventScroll:true})
  refreshControls()
  if(travel){
    $('doors').dataset.token=''
@@ -181,8 +183,8 @@ function help(){
 }
 function practice(){
  startView()
- card('practice','Choose a drill','No timer',`<p>Wait moves one step. In a chase, Close leaves the floor. On water and wristband drills, Close blocks two steps.</p>`,
-  button('chase','Pursuit','users',true)+button('water','Watch the water','echo')+button('tickets','Check wristbands','ticket')+button('home','Back to title','back'))
+ card('practice','Choose a drill','No timer',`<p>Try all eight stops with no timer or pick a drill. Wait moves one step. Close leaves a chase floor. On amber floors it blocks two steps.</p>`,
+  button('study','Untimed ride','clock',true)+button('chase','Pursuit','users')+button('water','Watch the water','echo')+button('tickets','Check wristbands','ticket')+button('home','Back to title','back'))
 }
 function repeatDrill(kind){
  friend=null;fromPractice=true
@@ -244,6 +246,7 @@ function transitFrame(delta){
    travel=null
    $('doors').hidden=true
    if(opening){
+     wait.hidden=!manual
      previous=0;lastScene=''
      sync();drawNow();raf=requestAnimationFrame(tick)
    }else if(isOver(record,ride.length))ending()
@@ -366,6 +369,7 @@ function finishStop(){
  stopClock()
  const r=review(s,moves)
  if(origin==='ride'){
+   if(!r.perfect&&firstMiss===-1)firstMiss=record.length
    record.push({s,moves,r})
    aboard.push(...r.saved.map(i=>s.crowd[i]))
    if(r.breach<0){
@@ -437,8 +441,8 @@ function ending(){
  const stops=record.map(({s,r},i)=>'<button class="btn'+(r.breach>=0?' breach':'')+'" aria-label="Review floor '+s.floor+'" data-do="stop-'+i+'">'+symbol(r.perfect?'check':r.breach>=0?'close':'eye')+s.floor+'F</button>').join('')
  card('ending',name,fatal?'Ride over · '+record.at(-1).s.floor+'F':'Lobby · 1F',
    '<p><strong>'+aboard.length+' / '+target+(fatal?' aboard at breach':' rescued')+'</strong> · '+quote+'</p><p>Review a floor</p><div class="dg-actions dg-log">'+stops+'</div>',
-   button('ride','New ride','retry',true)+button('last','Retry last floor','eye')+button('copylast','Copy challenge','share')+button('home','Title','back'))
- status('First results kept · Replays are practice')
+   button(guidedRide?'study':'ride',guidedRide?'Untimed ride':'New ride','retry',true)+(firstMiss>=0?button('fix','Retry '+record[firstMiss].s.floor+'F','eye'):button('last','Retry last floor','eye'))+button('copylast','Copy last stop','share')+button('home','Title','back'))
+ status(firstMiss>=0?'Retry your first mistake · Score kept':'First results kept · Replays are practice')
 }
 async function copyChallenge(btn,item={s,moves}){
  const u=new URL(location.pathname,location.origin)
@@ -469,6 +473,7 @@ function leave(){
  frame.scrollIntoView({block:'center',behavior:'instant'})
 }
 const actions={
+ study:()=>startRide(true),fix:()=>begin(record[firstMiss].s,'retry'),
  last:()=>begin(record.at(-1).s,'retry'),copylast:b=>copyChallenge(b,record.at(-1)),
  chase:()=>repeatDrill('lift'),ride:startRide,accept:()=>begin(friend.s,'friend'),practice,home:leave,
  tickets:()=>repeatDrill('check'),water:()=>repeatDrill('power'),more:()=>repeatDrill(s.kind),
@@ -528,6 +533,7 @@ frame.addEventListener('keydown',e=>{
  if(e.code==='Space'&&(e.target===frame||e.target===shut)){
    e.preventDefault();closeGate()
  }
+ if(e.code==='KeyW'&&manual&&!travel&&!wait.disabled&&!e.repeat){e.preventDefault();advance()}
  if(e.code==='KeyP')openPause()
 })
 window.addEventListener('blur',openPause)

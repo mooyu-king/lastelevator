@@ -1,4 +1,4 @@
-import {standard,hiddenAt,revealed,actor,closed,isFake} from './dark-rules.js?v=3b1bddd95c10'
+import {standard,hiddenAt,revealed,actor,closed,isFake} from './dark-rules.js?v=f48dec504d94'
 
 const clamp=x=>Math.min(1,Math.max(0,x))
 const strip=(c,x,y,X,Y,colors)=>{

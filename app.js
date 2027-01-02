@@ -77,6 +77,28 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(url);$('#notice').textContent='Site link copied';track('PWA Link Copied')}catch{$('#notice').textContent='Select and copy '+url}
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>track('PWA Service Worker Error'))
+const ticker=$('.news')
+if(ticker){
+ const toggle=$('#news-pause')
+ toggle.onclick=()=>{
+   const paused=ticker.classList.toggle('is-paused')
+   toggle.setAttribute('aria-pressed',String(paused))
+   toggle.setAttribute('aria-label',toggle.title=paused?'Resume updates':'Pause updates')
+   toggle.innerHTML=icon(paused?'play':'pause')
+ }
+ // The clipped marquee must not leave a keyboard user on an invisible link.
+ const strip=$('.news-view'),track=$('.news-track')
+ strip.addEventListener('focusin',e=>{
+   if(!e.target.matches(':focus-visible'))return
+   const motion=track.getAnimations()[0]
+   if(!motion)return
+   const group=track.firstElementChild
+   const offset=e.target.getBoundingClientRect().left-group.getBoundingClientRect().left
+   motion.currentTime=4000+96000*offset/group.offsetWidth
+   strip.scrollLeft=0
+ })
+ strip.addEventListener('focusout',()=>{strip.scrollLeft=0})
+}
 if(oldLinks){
  const followBookmark=()=>{
   const key=location.hash.slice(1)
